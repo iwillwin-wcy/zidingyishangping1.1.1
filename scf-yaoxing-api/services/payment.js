@@ -53,7 +53,16 @@ async function buildRealPrepay(orderId, amount, openid) {
     throw new Error(`无法读取商户私钥: ${cfg.privateKeyPath}`);
   }
 
-  const { default: WxPay } = await import('wechatpay-node-v3');
+  let WxPay;
+  try {
+    const mod = await import('wechatpay-node-v3');
+    WxPay = mod.default || mod;
+  } catch (e) {
+    console.error('[PAYMENT] wechatpay-node-v3 未安装，回退 Mock 模式');
+    console.error('[PAYMENT] 安装: npm install wechatpay-node-v3');
+    return buildMockPrepay(orderId, amount);
+  }
+
   const pay = new WxPay({
     appid: cfg.appId,
     mchid: cfg.mchid,

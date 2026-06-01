@@ -1,3 +1,18 @@
+/**
+ * AI Controller — 配置/图案/3D 模型生成
+ *
+ * 当前所有端点返回 Mock 数据。启用真实 AI：
+ *   1. 设置环境变量 AI_API_KEY 或 LLM_API_KEY
+ *   2. 取消 callRealLLM / callRealImageGen / callReal3DGen 注释并实现
+ *   3. isMockMode() 会自动路由到真实实现
+ *
+ * 端口：
+ *   POST /api/ai/config/generate  — 推荐包型/颜色/配件组合
+ *   POST /api/ai/pattern/generate — 生成背包图案（图片URL）
+ *   POST /api/ai/model/generate   — 生成 3D 模型预览
+ *   GET  /api/ai/result/:taskId   — 查询异步任务结果
+ */
+
 'use strict';
 
 const { ok, fail } = require('../utils/response');

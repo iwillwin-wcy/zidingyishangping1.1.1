@@ -69,7 +69,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({ code: -1, msg: err.message || 'Internal Error', data: null });
 });
 
-const port = Number(process.env.PORT || 3000);
+const port = Number(process.env.PORT || process.env.SCF_PORT || 9000);
 app.listen(port, () => {
   console.log(`[yaoxing] running at http://127.0.0.1:${port}${prefix}`);
 });

@@ -1,3 +1,10 @@
+-- =============================================================
+-- 曜行 YAOXING 背包商城 · 权威数据库初始化脚本
+-- 这是唯一的建库脚本（schema.sql 已删除，不再维护）
+-- 适用: MySQL 8.0+
+-- 用法: mysql -u root -p < mall_schema.sql
+-- =============================================================
+
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
@@ -25,7 +32,7 @@ CREATE TABLE IF NOT EXISTS categories (
 CREATE TABLE IF NOT EXISTS goods (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   name VARCHAR(120) NOT NULL,
-  price INT NOT NULL,
+  price INT NOT NULL COMMENT '价格（单位：分）',
   cover VARCHAR(500) NOT NULL DEFAULT '',
   category_id INT UNSIGNED NOT NULL,
   stock INT NOT NULL DEFAULT 0,
@@ -43,6 +50,7 @@ CREATE TABLE IF NOT EXISTS cart (
   openid VARCHAR(64) NOT NULL,
   goods_id BIGINT UNSIGNED NOT NULL,
   quantity INT NOT NULL,
+  design_snapshot JSON NULL COMMENT 'DIY定制快照（仅DIY商品）',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -54,7 +62,7 @@ CREATE TABLE IF NOT EXISTS cart (
 CREATE TABLE IF NOT EXISTS orders (
   id VARCHAR(40) NOT NULL,
   openid VARCHAR(64) NOT NULL,
-  amount INT NOT NULL,
+  amount INT NOT NULL COMMENT '订单金额（单位：分）',
   status VARCHAR(20) NOT NULL DEFAULT 'pending',
   address_id BIGINT UNSIGNED NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -69,7 +77,7 @@ CREATE TABLE IF NOT EXISTS order_items (
   order_id VARCHAR(40) NOT NULL,
   goods_id BIGINT UNSIGNED NOT NULL,
   name VARCHAR(120) NOT NULL,
-  price INT NOT NULL,
+  price INT NOT NULL COMMENT '快照单价（单位：分）',
   quantity INT NOT NULL,
   cover VARCHAR(500) NOT NULL DEFAULT '',
   PRIMARY KEY (id),

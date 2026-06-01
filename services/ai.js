@@ -20,6 +20,12 @@ function simulateDelay(ms = 800) {
 }
 
 // ── 1. AI 配置推荐 (LLM) ──
+/**
+ * AI 背包配置推荐
+ * 优先 POST /ai/config/generate（后端），失败回退本地 Mock
+ * @param {string} prompt 用户输入的描述文字
+ * @returns {{ bagTypeId, colorId, accessoryIds, reason, provider, _mock? }}
+ */
 async function generateConfigByAI(userText) {
   try {
     const data = await request({
@@ -46,6 +52,12 @@ async function generateConfigByAI(userText) {
 }
 
 // ── 2. AI 图案生成 (图像模型) ──
+/**
+ * AI 背包图案生成
+ * 优先 POST /ai/pattern/generate（后端），失败回退占位图
+ * @param {string} prompt 用户输入的图案描述
+ * @returns {{ imageUrl, thumbnailUrl, prompt, provider, _mock? }}
+ */
 async function generatePatternByAI(userText) {
   try {
     const data = await request({
@@ -67,6 +79,12 @@ async function generatePatternByAI(userText) {
 }
 
 // ── 3. AI 3D 建模 (3D 生成服务) ──
+/**
+ * AI 3D 模型生成
+ * 优先 POST /ai/model/generate（后端），失败回退占位模型
+ * @param {{ prompt, imageUrl, style }} params
+ * @returns {{ modelUrl, format, thumbnailUrl, taskId, provider, status, _mock? }}
+ */
 async function generateModelByAI(params = {}) {
   const { prompt, imageUrl, style } = params;
   try {

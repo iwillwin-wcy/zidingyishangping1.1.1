@@ -6,7 +6,7 @@
   <view class="container detail-body">
     <view class="card">
       <view class="goods-name">{{goods.name}}</view>
-      <view class="goods-price">¥{{goods.price}}</view>
+      <view class="goods-price">{{goods.priceText || '¥' + goods.price}}</view>
       <view class="goods-tag">{{goods.typeLabel}}</view>
     </view>
 

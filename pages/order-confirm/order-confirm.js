@@ -14,20 +14,31 @@ Page({
   },
 
   onShow() {
-    // 从 globalData 读取结算草稿（不再用 storage）
     const app = getApp();
     const draft = app.globalData.checkoutDraft || {};
     const items = Array.isArray(draft.items) ? draft.items : [];
     const goodsAmount = Number(
       items.reduce((sum, item) => sum + (item.totalPrice || 0) * (item.quantity || 1), 0).toFixed(2)
     );
+
+    // 如果已有选中地址，重算 addressText（可能是从地址列表页选完返回）
+    let addressText = this.data.addressText;
+    if (this.data.selectedAddress) {
+      const a = this.data.selectedAddress;
+      addressText = `${a.receiver} ${a.phone}  ${a.province}${a.city}${a.district} ${a.detail}`;
+    }
+
     this.setData({
       items,
       goodsAmount,
-      payAmount: Number((goodsAmount + this.data.shippingFee).toFixed(2))
+      payAmount: Number((goodsAmount + this.data.shippingFee).toFixed(2)),
+      addressText
     });
-    // 自动加载默认地址
-    this.loadDefaultAddress();
+
+    // 仅在首次进入时自动加载默认地址
+    if (!this.data.selectedAddressId) {
+      this.loadDefaultAddress();
+    }
   },
 
   async loadDefaultAddress() {

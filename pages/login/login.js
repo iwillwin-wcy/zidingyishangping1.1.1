@@ -24,49 +24,17 @@ Page({
     this.setData({ tab });
   },
 
-  // ── 微信登录：wx.login → POST /api/user/login → 存储 token ──
+  // ── 微信登录：使用统一的 auth 模块 ──
   async wechatLogin() {
     try {
-      // 1. 获取微信临时 code
-      const loginRes = await new Promise((resolve, reject) => {
-        wx.login({
-          success: resolve,
-          fail: reject
-        });
-      });
-
-      if (!loginRes.code) {
-        wx.showToast({ title: "获取登录凭证失败", icon: "none" });
-        return;
-      }
-
-      // 2. 调后端登录接口，换取 token
-      const data = await request({
-        url: "/user/login",
-        method: "POST",
-        data: { code: loginRes.code }
-      });
-
-      // 3. 存储 token 和用户信息
-      wx.setStorageSync("token", data.token);
-      const session = {
-        isLoggedIn: true,
-        loginType: "wechat",
-        openid: data.openid,
-        nickName: "曜行用户",
-        avatarUrl: "",
-        bgUrl: "",
-        memberLevel: "白银",
-        updatedAt: new Date().toLocaleString()
-      };
-      wx.setStorageSync("userSession", session);
-      const app = getApp();
-      app.globalData.userSession = session;
-
+      const { ensureToken, refreshSession } = require("../../utils/auth");
+      await ensureToken(true);      // force: 清除旧 token，重新 wx.login + POST /user/login
+      await refreshSession();       // GET /user/me 刷新 profile，存入 session
       wx.showToast({ title: "登录成功", icon: "success" });
       setTimeout(() => safeBackToProfile(), 350);
     } catch (err) {
       wx.showToast({ title: "登录失败，请重试", icon: "none" });
+      console.warn("[login] wechatLogin failed:", err && err.message || err);
     }
   },
 

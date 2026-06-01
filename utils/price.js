@@ -1,4 +1,26 @@
-// 价格计算工具：集中处理金额逻辑
+/**
+ * 价格计算工具
+ *
+ * 价格单位约定（双域共存模型）：
+ *
+ *   DIY 域（元）：
+ *     - APP_CONFIG.baseBags[].basePrice, accessories[].price 均以元为单位
+ *     - calculateTotal() 返回元（如 368.00）
+ *     - designSnapshot.totalPrice 存元
+ *
+ *   DB 域（分）：
+ *     - goods.price, orders.amount, order_items.price 均以 INT 分存储
+ *     - 展示前必须调 toYuan() 转换，入库前必须调 toCents() 转换
+ *
+ *   转换函数：
+ *     toYuan(cents)   → 展示用字符串 "299.00"
+ *     toYuanNum(cents) → 计算用数值 299
+ *     toCents(yuan)   → 存储用整数 29900
+ *
+ *   边界：购物车/订单创建时需做域转换
+ *     - cart.js decorateItem: DB 商品价格（分）→ totalPrice（元）
+ *     - mysqlRepo.createOrder: DIY totalPrice（元）→ amount（分）
+ */
 const APP_CONFIG = require("../config/app-config");
 
 function calculateTotal({ bagTypeId, accessoryIds = [], hasAIGeneratedConfig = false, hasAIPattern = false }) {

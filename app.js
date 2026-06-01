@@ -15,8 +15,8 @@ App({
     // 静默登录 + 刷新会话（购物车等接口需要 token）
     ensureToken()
       .then(() => refreshSession())
-      .catch(() => {
-        /* 网络或后端不可用时忽略，各页自行降级 */
+      .catch((err) => {
+        console.warn("[app] 静默登录失败（网络或后端不可用），各页面将自行降级:", err && err.message || err);
       });
   }
 });

@@ -1,3 +1,8 @@
+/*
+ * 注意：此文件为静态兜底数据，仅供后端 API 不可用时使用。
+ * 商城主业已对接 GET /api/goods，优先读 DB 商品（id 为数字，价格单位分）。
+ * 此处的字符串 ID (bag_001) 和元单位价格仅用于离线降级。
+ */
 const PLACEHOLDER = "/images/placeholder.png";
 
 const GOODS_LIST = [

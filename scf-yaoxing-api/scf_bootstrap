@@ -1,2 +1,5 @@
 #!/bin/bash
-/var/lang/node18/bin/node app.js
+# SCF Web function bootstrap
+# Node.js 18 runtime path on Tencent Cloud SCF
+export PORT=${PORT:-9000}
+exec /var/lang/node18/bin/node app.js
