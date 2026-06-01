@@ -1,0 +1,41 @@
+<view class="container order-confirm">
+  <!-- 收货地址 -->
+  <view class="card address-card" bindtap="chooseAddress">
+    <view class="address-top">
+      <view>
+        <view class="title small">收货地址</view>
+        <view wx:if="{{selectedAddress}}" class="address-user">{{selectedAddress.receiver}} {{selectedAddress.phone}}</view>
+        <view wx:else class="address-user" style="color:#999;">请点击选择收货地址</view>
+      </view>
+      <text class="address-arrow">></text>
+    </view>
+    <view wx:if="{{selectedAddress}}" class="address-detail">{{selectedAddress.province}} {{selectedAddress.city}} {{selectedAddress.district}} {{selectedAddress.detail}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title small">商品清单</view>
+    <view wx:for="{{items}}" wx:key="id" class="confirm-item">
+      <view class="confirm-thumb" style="background: linear-gradient(145deg, {{item.previewHex}} 0%, #f8fafc 100%);"></view>
+      <view class="confirm-info">
+        <view class="confirm-name">{{item.displayName}}</view>
+        <view class="confirm-desc">{{item.displayDesc}}</view>
+        <view class="confirm-row">
+          <text class="confirm-price">¥{{item.totalPrice}}</text>
+          <text class="confirm-count">x{{item.quantity || 1}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title small">金额明细</view>
+    <view class="fee-row"><text>商品总额</text><text>¥{{goodsAmount}}</text></view>
+    <view class="fee-row"><text>运费</text><text>¥{{shippingFee}}</text></view>
+    <view class="fee-row fee-row--total"><text>应付金额</text><text>¥{{payAmount}}</text></view>
+  </view>
+
+  <view class="submit-bar">
+    <view class="submit-bar__amount">实付款 <text class="submit-bar__price">¥{{payAmount}}</text></view>
+    <button class="submit-bar__btn" bindtap="submitOrder" disabled="{{submitting}}">{{submitting ? '提交中…' : '提交订单'}}</button>
+  </view>
+</view>

@@ -1,0 +1,191 @@
+/* 我的页面样式 */
+.small {
+  font-size: 32rpx;
+}
+
+.profile {
+  padding-bottom: 28rpx;
+}
+
+.user-card {
+  padding: 0;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.user-card__mask {
+  padding: 28rpx 24rpx;
+  background: rgba(17, 24, 39, 0.32);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.avatar {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2rpx solid rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatar__img {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+}
+
+.avatar__txt {
+  color: #fff;
+  font-size: 42rpx;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.user-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 10rpx;
+}
+
+.user-sub {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.86);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  line-height: 1.6;
+}
+
+.user-sub__dot {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.menu {
+  margin-top: 10rpx;
+}
+
+.menu-item {
+  padding: 18rpx 0;
+  border-bottom: 1px solid #f3f4f6;
+  color: #374151;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.logout {
+  color: #b91c1c;
+}
+
+.auth-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 14rpx;
+  padding: 16rpx;
+  margin-top: 14rpx;
+}
+
+.auth-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+  color: #111827;
+}
+
+.auth-text {
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-bottom: 6rpx;
+}
+
+.auth-actions {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 10rpx;
+}
+
+.auth-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.auth-history-toggle {
+  font-size: 24rpx;
+  color: #4b5563;
+}
+
+.auth-history-hint {
+  color: #4b5563;
+}
+
+.auth-item--history {
+  background: #f9fafb;
+}
+
+.auth-status {
+  display: inline-block;
+  margin-top: 10rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.auth-status--approved {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.auth-status--rejected {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.danger {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.history-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 14rpx;
+  padding: 16rpx;
+  margin-top: 14rpx;
+}
+
+.history-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.history-text {
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-bottom: 6rpx;
+}
+
+.mini-btn {
+  margin-top: 10rpx;
+}

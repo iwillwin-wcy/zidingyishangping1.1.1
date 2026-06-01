@@ -1,0 +1,16 @@
+<view class="container payment-page">
+  <view class="card payment-card">
+    <view class="payment-title">模拟支付</view>
+    <view class="payment-amount">¥{{payAmount}}</view>
+    <view class="payment-sub">后续可接入微信支付能力</view>
+  </view>
+
+  <view class="card">
+    <view class="payment-row"><text>订单号</text><text>{{orderId}}</text></view>
+    <view class="payment-row"><text>支付方式</text><text>微信支付（模拟）</text></view>
+    <view class="payment-row"><text>订单状态</text><text>{{statusText}}</text></view>
+  </view>
+
+  <button class="btn-primary payment-btn" bindtap="payNow">确认支付</button>
+</view>
+

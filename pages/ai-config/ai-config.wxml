@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="card">
+    <view class="title">AI一键定制背包</view>
+    <view class="desc">输入你的需求，AI帮你搭配专属背包</view>
+
+    <view class="form-item">
+      <view class="label">需求描述</view>
+      <textarea class="textarea" placeholder="例如：通勤用、能装15.6寸电脑、简约商务风格" value="{{userDemand}}" bindinput="onDemandInput"></textarea>
+    </view>
+
+    <view class="form-item">
+      <view class="label">快速选择需求标签</view>
+      <view class="tag-list">
+        <view class="{{selectedNeedTagsMap[item] ? 'chip chip-active' : 'chip'}}" 
+              data-type="need" 
+              data-value="{{item}}"
+              bindtap="toggleTag"
+              wx:for="{{needTags}}" 
+              wx:key="*this">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">选择风格</view>
+      <view class="tag-list">
+        <view class="{{selectedStylesMap[item] ? 'chip chip-active' : 'chip'}}" 
+              data-type="style" 
+              data-value="{{item}}"
+              bindtap="toggleTag"
+              wx:for="{{styleTags}}" 
+              wx:key="*this">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-primary" bindtap="generate" loading="{{loading}}">AI一键生成</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="card center">
+    <loading></loading>
+    <view class="sub-title">AI正在思考中,请稍候...</view>
+  </view>
+
+  <view wx:if="{{result}}" class="card">
+    <view class="title small">AI推荐方案</view>
+    <view class="line">包型: {{result.bagTypeId}}</view>
+    <view class="line">颜色: {{result.colorId}}</view>
+    <view class="line">配件数: {{result.accessoryIds ? result.accessoryIds.length : 0}} 个</view>
+    <view class="line">说明: {{result.reason ? result.reason : '已生成方案,可直接应用。'}}</view>
+    <button class="btn-ghost mt-12" bindtap="generate">不满意?重试一次</button>
+    <button class="btn-primary mt-12" bindtap="applyToDIY">一键应用到DIY</button>
+  </view>
+</view>

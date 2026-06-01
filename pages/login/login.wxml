@@ -1,0 +1,46 @@
+<view class="login-page container">
+  <view class="card hero">
+    <view class="hero-title">登录以同步你的专属信息</view>
+    <view class="hero-sub">不强制、不静默，你可随时退出。</view>
+  </view>
+
+  <view class="card tabs">
+    <view class="tab-row">
+      <view class="tab {{tab==='wechat' ? 'tab--on' : ''}}" data-tab="wechat" bindtap="switchTab">微信授权</view>
+      <view class="tab {{tab==='phone' ? 'tab--on' : ''}}" data-tab="phone" bindtap="switchTab">手机号登录</view>
+    </view>
+
+    <view wx:if="{{tab==='wechat'}}" class="panel">
+      <view class="panel-title">微信快捷登录</view>
+      <view class="panel-sub">仅在你确认后获取头像与昵称。</view>
+      <button class="btn-primary full" bindtap="wechatLogin">微信授权登录</button>
+    </view>
+
+    <view wx:if="{{tab==='phone'}}" class="panel">
+      <view class="panel-title">手机号验证码登录 / 注册</view>
+      <view class="panel-sub">需后端短信服务支持（前端已按规范对接接口）。</view>
+
+      <view class="field">
+        <text class="field__label">手机号</text>
+        <input class="field__input" placeholder="请输入手机号" type="number" maxlength="11" value="{{phone}}" bindinput="onPhoneInput" />
+      </view>
+
+      <view class="field mt-16 code-row">
+        <view class="code-left">
+          <text class="field__label">验证码</text>
+          <input class="field__input" placeholder="6位验证码" type="number" maxlength="6" value="{{code}}" bindinput="onCodeInput" />
+        </view>
+        <button class="btn-ghost code-btn" disabled="{{sending || countdown>0}}" bindtap="sendCode">
+          {{countdown>0 ? countdown + 's' : '获取验证码'}}
+        </button>
+      </view>
+
+      <button class="btn-primary full mt-16" bindtap="phoneLogin">登录 / 注册</button>
+    </view>
+  </view>
+
+  <view class="hint">
+    <text>登录即表示你同意我们仅用于展示与同步你的昵称、头像与背景。</text>
+  </view>
+</view>
+

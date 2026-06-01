@@ -1,0 +1,140 @@
+<!-- 首页：严格按原型 — Banner、悬浮品牌、主按钮、热门案例 -->
+<view class="home-page">
+  <view class="banner-zone">
+    <swiper
+      class="banner-swiper"
+      indicator-dots
+      indicator-color="rgba(255,255,255,0.35)"
+      indicator-active-color="#ffffff"
+      autoplay
+      circular
+      interval="4800"
+      duration="520"
+    >
+      <swiper-item wx:for="{{banners}}" wx:key="c1">
+        <view class="banner-slide" style="background: linear-gradient(145deg, {{item.c1}} 0%, {{item.c2}} 100%);"></view>
+      </swiper-item>
+    </swiper>
+
+    <view class="brand-float-row">
+      <view class="brand-col brand-col--left">
+        <text class="brand-col__label">品牌理念</text>
+        <text class="brand-col__body">{{brandPhilosophy}}</text>
+      </view>
+      <view class="brand-orb-outer">
+        <view class="brand-orb">
+          <view class="brand-orb__mark">{{brand.logoText}}</view>
+          <text class="brand-orb__title">{{brand.name}}</text>
+        </view>
+      </view>
+      <view class="brand-col brand-col--right">
+        <text class="brand-col__label">品牌故事</text>
+        <text class="brand-col__body">{{brandStory}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="home-body">
+    <button class="cta-diy" hover-class="cta-diy--hover" bindtap="goDIY">开始DIY定制</button>
+
+    <view class="hot-head">
+      <text class="hot-head__icon">◇</text>
+      <text class="hot-head__title">热门案例</text>
+    </view>
+
+    <swiper
+      class="case-swiper"
+      previous-margin="72rpx"
+      next-margin="72rpx"
+      circular
+      bindchange="onCaseSwiperChange"
+      current="{{caseCurrent}}"
+      easing-function="easeOutCubic"
+      duration="380"
+    >
+      <swiper-item wx:for="{{hotCases}}" wx:for-index="idx" wx:key="id" class="case-swiper-item">
+        <view class="case-card-wrap">
+          <view
+            class="case-card {{idx === caseCurrent ? 'case-card--active' : 'case-card--side'}}"
+            style="background: linear-gradient(160deg, {{item.previewHex}} 0%, rgba(255,255,255,0.92) 72%);"
+            data-id="{{item.id}}"
+            bindtap="openCaseDetail"
+          >
+            <text class="case-card__title">{{item.title}}</text>
+            <text class="case-card__hint">轻触查看 · 左右滑动</text>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <view class="case-dots" wx:if="{{hotCases.length}}">
+      <view
+        wx:for="{{hotCases}}"
+        wx:for-index="idx"
+        wx:key="id"
+        class="case-dot {{idx === caseCurrent ? 'case-dot--on' : ''}}"
+      ></view>
+    </view>
+
+    <view class="hot-more-row">
+      <text class="hot-more-link" bindtap="goMoreCases">更多</text>
+    </view>
+
+    <view class="goods-section">
+      <view class="goods-head">
+        <text class="goods-head__icon">◇</text>
+        <text class="goods-head__title">商品列表</text>
+      </view>
+
+      <view wx:if="{{goodsLoading}}" class="goods-state-card">
+        <text class="goods-state-text">商品加载中...</text>
+      </view>
+
+      <view wx:elif="{{goodsError}}" class="goods-state-card">
+        <text class="goods-state-text goods-state-text--error">{{goodsError}}</text>
+        <button class="goods-retry-btn" bindtap="loadGoodsList">重试</button>
+      </view>
+
+      <view wx:elif="{{goodsEmpty}}" class="goods-state-card">
+        <text class="goods-state-text">暂无商品数据</text>
+        <button class="goods-retry-btn" bindtap="loadGoodsList">刷新</button>
+      </view>
+
+      <view wx:else class="goods-list">
+        <view class="goods-item" wx:for="{{goodsList}}" wx:key="id">
+          <image class="goods-item__cover" src="{{item.cover}}" mode="aspectFill"></image>
+          <view class="goods-item__main">
+            <text class="goods-item__name">{{item.name}}</text>
+            <text class="goods-item__summary">{{item.summaryText}}</text>
+            <view class="goods-item__meta">
+              <text class="goods-item__price">￥{{item.priceText}}</text>
+              <text class="goods-item__stock">库存 {{item.stock}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <view class="case-mask" wx:if="{{showCaseDetail}}" catchtouchmove="noop">
+    <view class="case-mask__bg" bindtap="closeCaseDetail"></view>
+    <view class="case-sheet" catchtap="noop">
+      <view class="case-sheet__main">
+        <view
+          class="case-sheet__pic"
+          style="background: linear-gradient(145deg, {{detailCase.previewHex}} 0%, #f8fafc 100%);"
+        >
+          <text class="case-sheet__pic-label">{{detailCase.title}}</text>
+        </view>
+        <view class="case-sheet__params">
+          <view class="case-sheet__row" wx:for="{{detailParamRows}}" wx:key="label">
+            <text class="case-sheet__k">{{item.label}}</text>
+            <text class="case-sheet__v">{{item.value}}</text>
+          </view>
+        </view>
+      </view>
+      <button class="case-sheet__btn" bindtap="applyCaseToDIY">一键应用</button>
+    </view>
+  </view>
+</view>

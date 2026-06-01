@@ -1,0 +1,24 @@
+<view class="detail-page">
+  <view class="hero">
+    <image class="hero-img" src="{{goods.imageUrl}}" mode="aspectFill"></image>
+  </view>
+
+  <view class="container detail-body">
+    <view class="card">
+      <view class="goods-name">{{goods.name}}</view>
+      <view class="goods-price">¥{{goods.price}}</view>
+      <view class="goods-tag">{{goods.typeLabel}}</view>
+    </view>
+
+    <view class="card">
+      <view class="title small">商品详情</view>
+      <view class="goods-desc">{{goods.desc}}</view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="btn-ghost action-btn" bindtap="addToCart">加入购物车</button>
+    <button class="btn-primary action-btn" bindtap="buyNow">立即购买</button>
+  </view>
+</view>
+

@@ -1,0 +1,66 @@
+/* 全局样式：统一颜色、间距与常用组件风格 */
+page {
+  background: #f5f7fa;
+  color: #1f2937;
+  font-size: 28rpx;
+}
+
+.container {
+  padding: 28rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 20rpx rgba(15, 23, 42, 0.06);
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+}
+
+.sub-title {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+.btn-primary {
+  background: #111827;
+  color: #ffffff;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+}
+
+.btn-ghost {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #eef2ff;
+  color: #3730a3;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+  font-size: 24rpx;
+}
+
+.price {
+  color: #dc2626;
+  font-size: 34rpx;
+  font-weight: 700;
+}

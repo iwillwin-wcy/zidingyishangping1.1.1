@@ -1,0 +1,126 @@
+/* 登录页：简洁、高级、干净 */
+.hero {
+  padding: 26rpx 24rpx;
+  background: linear-gradient(160deg, rgba(17, 24, 39, 0.92), rgba(55, 65, 81, 0.92));
+  color: #fff;
+}
+
+.hero-title {
+  font-size: 34rpx;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  margin-bottom: 10rpx;
+}
+
+.hero-sub {
+  font-size: 24rpx;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+.tabs {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tab-row {
+  display: flex;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 26rpx;
+  color: #6b7280;
+  letter-spacing: 0.08em;
+}
+
+.tab--on {
+  color: #111827;
+  font-weight: 800;
+}
+
+.panel {
+  padding: 22rpx 22rpx 26rpx;
+}
+
+.panel-title {
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #111827;
+  margin-bottom: 8rpx;
+}
+
+.panel-sub {
+  font-size: 24rpx;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+}
+
+.full {
+  width: 100%;
+}
+
+.field__label {
+  display: block;
+  font-size: 24rpx;
+  color: #9ca3af;
+  margin-bottom: 10rpx;
+}
+
+/* ========== 我帮你优化的输入框 ========== */
+.field__input {
+  width: 100%;
+  /* 加高更舒服 */
+  height: 88rpx;
+  /* 内边距更精致 */
+  padding: 0 28rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  background: #f7f8fa;
+  font-size: 29rpx;
+  color: #111827;
+  border: 1rpx solid #e5e7eb;
+}
+
+/* 点击时高亮效果 */
+.field__input:focus {
+  background: #fff;
+  border-color: #111827;
+}
+
+.mt-16 {
+  margin-top: 16rpx;
+}
+
+.code-row {
+  display: flex;
+  gap: 14rpx;
+  align-items: center;
+}
+
+.code-left {
+  flex: 1;
+}
+
+.code-btn {
+  min-width: 200rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0 24rpx;
+  border-radius: 20rpx;
+  font-size: 27rpx;
+  background: #111827;
+  color: #fff;
+  border: none;
+}
+
+.hint {
+  padding: 8rpx 8rpx 0;
+  font-size: 22rpx;
+  color: #9ca3af;
+  line-height: 1.6;
+}

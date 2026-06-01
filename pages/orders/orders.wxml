@@ -1,0 +1,36 @@
+<view class="orders-page">
+  <view class="tabs">
+    <view class="tab {{tab==='all' ? 'tab--on' : ''}}" data-tab="all" bindtap="switchTab">全部订单</view>
+    <view class="tab {{tab==='pending' ? 'tab--on' : ''}}" data-tab="pending" bindtap="switchTab">待付款</view>
+    <view class="tab {{tab==='completed' ? 'tab--on' : ''}}" data-tab="completed" bindtap="switchTab">已完成</view>
+  </view>
+
+  <view class="container">
+    <view wx:if="{{!displayOrders.length}}" class="card empty">
+      <view class="title small">暂无订单</view>
+      <view class="sub-title">去购物车或DIY页创建你的第一笔订单。</view>
+    </view>
+
+    <view wx:for="{{displayOrders}}" wx:key="id" class="card order-card">
+      <view class="order-top">
+        <text class="order-id">订单号：{{item.id}}</text>
+        <text class="order-status">{{item.statusText}}</text>
+      </view>
+
+      <view wx:for="{{item.items}}" wx:key="id" class="order-item">
+        <view class="order-thumb" style="background: linear-gradient(145deg, {{item.previewHex}} 0%, #f8fafc 100%);"></view>
+        <view class="order-info">
+          <view class="order-name">{{item.bagTypeName}} · {{item.colorName}} 定制背包</view>
+          <view class="order-desc">数量 x{{item.count}}</view>
+        </view>
+        <view class="order-price">¥{{item.totalPrice}}</view>
+      </view>
+
+      <view class="order-foot">
+        <text class="order-time">{{item.createdAt}}</text>
+        <text class="order-pay">实付款 ¥{{item.payAmount}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+

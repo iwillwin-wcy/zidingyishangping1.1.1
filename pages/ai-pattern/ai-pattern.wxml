@@ -1,0 +1,37 @@
+<!-- AI图案生成页：图案输入、位置调整、保存应用 -->
+<view class="container">
+  <view class="card">
+    <view class="title small">描述你想要的图案</view>
+    <textarea
+      class="input-box"
+      placeholder="例：银色未来感星轨 + 几何线条 + 极简科技风"
+      value="{{inputText}}"
+      bindinput="onInput"
+    ></textarea>
+  </view>
+
+  <view class="card">
+    <view class="title small">图案位置</view>
+    <radio-group bindchange="onPositionChange">
+      <label class="radio-item"><radio value="top" checked="{{position==='top'}}" />顶部</label>
+      <label class="radio-item"><radio value="center" checked="{{position==='center'}}" />中间</label>
+      <label class="radio-item"><radio value="bottom" checked="{{position==='bottom'}}" />底部</label>
+    </radio-group>
+  </view>
+
+  <button class="btn-primary" bindtap="generate" loading="{{loading}}">AI生成图案</button>
+
+  <view wx:if="{{loading}}" class="card center">
+    <loading></loading>
+    <view class="sub-title">AI正在绘制高清图案，请稍候...</view>
+  </view>
+
+  <view wx:if="{{result}}" class="card">
+    <view class="title small">生成结果预览</view>
+    <image class="preview-img" src="{{result.imageUrl}}" mode="aspectFill"></image>
+    <view class="line">图案ID：{{result.patternId}}</view>
+    <view class="line">位置：{{result.position}}</view>
+    <button class="btn-ghost mt-12" bindtap="generate">不满意？重新生成</button>
+    <button class="btn-primary mt-12" bindtap="applyToDIY">应用到DIY页面</button>
+  </view>
+</view>

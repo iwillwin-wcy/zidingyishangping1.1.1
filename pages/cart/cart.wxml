@@ -1,0 +1,61 @@
+<!-- 购物车页面：电商式商品列表 + 固定结算栏 -->
+<view class="cart-page">
+  <view class="cart-head">
+    <text class="cart-head__title">购物车</text>
+    <text class="cart-head__action" wx:if="{{hasCartItems}}" bindtap="toggleEditMode">
+      {{editModeText}}
+    </text>
+  </view>
+
+  <view wx:if="{{showEmpty}}" class="container">
+    <view class="card empty">
+      <view class="title small">购物车还是空的</view>
+      <navigator url="/pages/diy/diy" class="go-diy">去DIY一个专属背包</navigator>
+    </view>
+  </view>
+
+  <view wx:if="{{showList}}" class="cart-list">
+    <view wx:for="{{cartList}}" wx:key="id" class="goods-card">
+      <view class="goods-check" data-id="{{item.id}}" bindtap="toggleCheck">
+        <view class="check-dot {{item.checkedClass}}">{{item.checkedMark}}</view>
+      </view>
+
+      <view class="goods-thumb" style="background: linear-gradient(145deg, {{item.previewHex}} 0%, #f8fafc 100%);">
+        <image wx:if="{{item.imageUrl}}" class="goods-thumb__img" src="{{item.imageUrl}}" mode="aspectFill"></image>
+      </view>
+
+      <view class="goods-info">
+        <view class="goods-name">{{item.displayName}}</view>
+        <view class="goods-desc">{{item.displayDesc}}</view>
+        <view class="goods-bottom">
+          <view class="goods-price">
+            <text class="goods-price__unit">¥</text>{{item.totalPrice}}
+          </view>
+          <view class="stepper" catchtap="noop">
+            <button class="stepper-btn" data-id="{{item.id}}" bindtap="minusCount">-</button>
+            <text class="stepper-count">{{item.count}}</text>
+            <button class="stepper-btn stepper-btn--dark" data-id="{{item.id}}" bindtap="addCount">+</button>
+          </view>
+        </view>
+        <view class="goods-subtotal">小计：¥{{item.subtotal}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showList}}" class="cart-bar">
+    <view class="cart-bar__left" bindtap="toggleAll">
+      <view class="check-dot {{allCheckedClass}}">{{allCheckedMark}}</view>
+      <text class="cart-bar__text">全选</text>
+      <text class="cart-bar__count">已选 {{checkedCount}} 件</text>
+    </view>
+
+    <view class="cart-bar__mid">
+      <text class="cart-bar__label">{{barLabel}}</text>
+      <text class="cart-bar__price">{{barValue}}</text>
+    </view>
+
+    <button wx:if="{{showCheckoutBtn}}" class="{{actionBtnClass}}" disabled="{{actionDisabled}}" bindtap="checkout">结算</button>
+    <button wx:else class="{{actionBtnClass}}" disabled="{{actionDisabled}}" bindtap="batchDelete">批量删除</button>
+  </view>
+
+</view>

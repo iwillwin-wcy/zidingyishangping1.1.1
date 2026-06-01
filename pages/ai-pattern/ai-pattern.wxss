@@ -1,0 +1,38 @@
+/* AI图案页样式 */
+.small {
+  font-size: 32rpx;
+}
+
+.input-box {
+  min-height: 220rpx;
+  background: #f9fafb;
+  border-radius: 14rpx;
+  padding: 16rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.radio-item {
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.center {
+  text-align: center;
+}
+
+.preview-img {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 16rpx;
+  margin-top: 12rpx;
+}
+
+.line {
+  margin-top: 10rpx;
+  color: #4b5563;
+}
+
+.mt-12 {
+  margin-top: 12rpx;
+}

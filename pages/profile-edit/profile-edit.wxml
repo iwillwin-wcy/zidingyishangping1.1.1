@@ -1,0 +1,28 @@
+<view class="container edit-page">
+  <view class="card cover" style="{{bgStyle}}">
+    <view class="cover-mask">
+      <view class="cover-row">
+        <view class="avatar-wrap" bindtap="pickAvatar">
+          <image wx:if="{{form.avatarUrl}}" class="avatar-img" src="{{form.avatarUrl}}" mode="aspectFill"></image>
+          <view wx:else class="avatar-fallback">{{form.nickNameShort}}</view>
+        </view>
+        <view class="cover-meta">
+          <view class="cover-name">{{form.nickName}}</view>
+          <view class="cover-sub">点击头像/背景可更换</view>
+        </view>
+      </view>
+      <button class="btn-ghost cover-btn" bindtap="pickBackground">更换背景</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title small">昵称</view>
+    <input class="nick-input" maxlength="20" value="{{form.nickName}}" placeholder="请输入昵称" bindinput="onNickInput" />
+  </view>
+
+  <view class="card">
+    <button class="btn-primary full" bindtap="save">保存</button>
+    <button class="btn-ghost full mt-12 danger" bindtap="logout">退出登录</button>
+  </view>
+</view>
+

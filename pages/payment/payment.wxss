@@ -1,0 +1,46 @@
+.payment-page {
+  padding-top: 60rpx;
+}
+
+.payment-card {
+  text-align: center;
+  padding: 40rpx 24rpx;
+}
+
+.payment-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.payment-amount {
+  margin: 18rpx 0 10rpx;
+  font-size: 68rpx;
+  font-weight: 900;
+  color: #111827;
+}
+
+.payment-sub {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.payment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 16rpx 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 26rpx;
+  color: #374151;
+}
+
+.payment-row:last-child {
+  border-bottom: none;
+}
+
+.payment-btn {
+  margin-top: 28rpx;
+}
+

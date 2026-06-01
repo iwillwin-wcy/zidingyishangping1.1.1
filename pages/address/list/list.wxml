@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-tip">加载中…</view>
+
+  <!-- 地址列表 -->
+  <view wx:for="{{addresses}}" wx:key="id" class="addr-card {{item.isDefault ? 'addr-card--default' : ''}} {{item.id === selectedId ? 'addr-card--selected' : ''}}"
+        bindtap="selectAddress" data-id="{{item.id}}">
+    <view class="addr-card__top">
+      <text class="addr-card__name">{{item.receiver}}</text>
+      <text class="addr-card__phone">{{item.phone}}</text>
+      <text wx:if="{{item.isDefault}}" class="addr-tag">默认</text>
+    </view>
+    <view class="addr-card__detail">{{item.province}} {{item.city}} {{item.district}} {{item.detail}}</view>
+    <view class="addr-card__actions" catchtap>
+      <text class="addr-action" bindtap="openEditForm" data-id="{{item.id}}">编辑</text>
+      <text class="addr-action addr-action--danger" bindtap="deleteAddress" data-id="{{item.id}}">删除</text>
+    </view>
+  </view>
+
+  <!-- 空态 -->
+  <view wx:if="{{!loading && addresses.length === 0}}" class="empty-tip">暂无收货地址，请在下方新增</view>
+
+  <!-- 新增按钮 -->
+  <view class="add-btn" bindtap="openAddForm">
+    <text class="add-btn__icon">+</text>
+    <text>新增收货地址</text>
+  </view>
+
+  <!-- 新增/编辑表单遮罩 -->
+  <view wx:if="{{showForm}}" class="form-overlay" catchtap="closeForm">
+    <view class="form-panel" catchtap="noop">
+      <view class="form-panel__header">
+        <text>{{editingId ? '编辑' : '新增'}}收货地址</text>
+        <text class="form-close" bindtap="closeForm">✕</text>
+      </view>
+      <view class="form-body">
+        <input class="form-input" placeholder="收件人姓名" value="{{form.receiver}}" data-field="receiver" bindinput="onFieldInput" />
+        <input class="form-input" placeholder="手机号" type="number" value="{{form.phone}}" data-field="phone" bindinput="onFieldInput" />
+        <input class="form-input" placeholder="省份" value="{{form.province}}" data-field="province" bindinput="onFieldInput" />
+        <input class="form-input" placeholder="城市" value="{{form.city}}" data-field="city" bindinput="onFieldInput" />
+        <input class="form-input" placeholder="区/县" value="{{form.district}}" data-field="district" bindinput="onFieldInput" />
+        <input class="form-input" placeholder="详细地址（街道/门牌号）" value="{{form.detail}}" data-field="detail" bindinput="onFieldInput" />
+        <view class="form-default-row" bindtap="toggleDefault">
+          <view class="form-checkbox {{form.isDefault ? 'form-checkbox--on' : ''}}">
+            <text wx:if="{{form.isDefault}}">✓</text>
+          </view>
+          <text>设为默认地址</text>
+        </view>
+      </view>
+      <view class="form-footer">
+        <button class="form-submit" bindtap="submitForm">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

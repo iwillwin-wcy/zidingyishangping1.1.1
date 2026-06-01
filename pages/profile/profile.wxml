@@ -1,0 +1,84 @@
+<!-- 我的页面：顶部用户卡片（头像+昵称+背景）+ 功能模块 + 授权消息 + AI历史 -->
+<view class="container profile">
+  <view class="card user-card" style="{{userCardStyle}}" bindtap="tapUserCard">
+    <view class="user-card__mask">
+    <view class="user-row">
+      <view class="avatar">
+        <image wx:if="{{user.avatarUrl}}" class="avatar__img" src="{{user.avatarUrl}}" mode="aspectFill"></image>
+        <text wx:else class="avatar__txt">{{user.nameShort}}</text>
+      </view>
+      <view class="user-meta">
+        <view class="user-name">{{isLoggedIn ? user.name : '点击登录'}}</view>
+        <view class="user-sub">
+          <text wx:if="{{isLoggedIn}}">账号ID：{{user.id}}</text>
+          <text wx:else>登录后可同步头像、昵称与背景</text>
+          <text class="user-sub__dot">·</text>
+          <text wx:if="{{isLoggedIn}}">会员等级：{{user.level}}</text>
+          <text wx:else></text>
+        </view>
+      </view>
+    </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title small">功能模块</view>
+    <view class="menu">
+      <navigator class="menu-item" url="/pages/orders/orders">我的订单</navigator>
+      <navigator class="menu-item" url="/pages/diy/diy">开始DIY定制</navigator>
+      <navigator class="menu-item" url="/pages/community/community">创作者社区</navigator>
+      <navigator class="menu-item" url="/pages/ai-config/ai-config">AI一键定制</navigator>
+      <navigator class="menu-item" url="/pages/ai-pattern/ai-pattern">AI图案生成</navigator>
+      <view wx:if="{{isLoggedIn}}" class="menu-item logout" bindtap="logout">退出登录</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title small">待处理授权申请</view>
+    <view wx:if="{{!authInbox.length}}" class="sub-title">暂无待处理申请。</view>
+    <view wx:for="{{authInbox}}" wx:key="id" class="auth-item">
+      <view class="auth-title">{{item.fromUserName}} 申请授权</view>
+      <view class="auth-text">作品：{{item.caseTitle}}</view>
+      <view class="auth-text">申请时间：{{item.createdAt}}</view>
+      <view class="auth-actions">
+        <button class="btn-ghost mini-btn" data-id="{{item.id}}" bindtap="approveAuth">同意</button>
+        <button class="btn-ghost mini-btn danger" data-id="{{item.id}}" bindtap="rejectAuth">拒绝</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="auth-history-head">
+      <view class="title small">历史消息</view>
+      <text class="auth-history-toggle" bindtap="toggleAuthHistory">
+        {{showAuthHistory ? '收起' : (authHistory.length ? '查看 ' + authHistory.length + ' 条' : '')}}
+      </text>
+    </view>
+    <view wx:if="{{!authHistory.length}}" class="sub-title">暂无已处理记录。</view>
+    <view wx:elif="{{!showAuthHistory}}" class="sub-title auth-history-hint" bindtap="toggleAuthHistory">
+      共 {{authHistory.length}} 条历史消息，点击查看
+    </view>
+    <block wx:elif="{{showAuthHistory}}">
+      <view wx:for="{{authHistory}}" wx:key="id" class="auth-item auth-item--history">
+        <view class="auth-title">{{item.fromUserName}} 申请授权</view>
+        <view class="auth-text">作品：{{item.caseTitle}}</view>
+        <view class="auth-text">申请时间：{{item.createdAt}}</view>
+        <view class="auth-text">处理时间：{{item.processedAt}}</view>
+        <view class="auth-status auth-status--{{item.status}}">
+          {{item.status === 'approved' ? '已同意' : '已拒绝'}}
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="title small">我的AI定制历史</view>
+    <view wx:if="{{!aiHistoryList.length}}" class="sub-title">暂无AI历史，先去体验一下吧。</view>
+    <view wx:for="{{aiHistoryList}}" wx:key="id" class="history-item">
+      <view class="history-title">{{item.typeLabel}}</view>
+      <view class="history-text">输入：{{item.inputText}}</view>
+      <view class="history-text">时间：{{item.createdAt}}</view>
+      <button class="btn-ghost mini-btn" data-index="{{index}}" bindtap="reuseHistory">复用到DIY</button>
+    </view>
+  </view>
+</view>

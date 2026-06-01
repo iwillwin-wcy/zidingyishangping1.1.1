@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@supabase/supabase-js": "^2.33.1",
+    "supabase-wechat-stable": "^0.2.4",
+    "weapp-adapter": "^1.0.0"
+  }
+}

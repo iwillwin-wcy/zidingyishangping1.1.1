@@ -1,0 +1,137 @@
+<!-- 创作者社区：单列下拉流（列表） + 详情态（同页切换） -->
+<view class="community-page">
+  <!-- 列表页 -->
+  <view wx:if="{{mode==='list'}}" class="container">
+    <view class="feed-head">
+      <text class="feed-title">创作者社区</text>
+      <text class="feed-sub">发现由创作者发布的背包方案</text>
+    </view>
+
+    <view wx:if="{{!caseList.length}}" class="card empty">
+      <view class="title small">暂无作品</view>
+      <view class="sub-title">去DIY完成你的作品，并选择发布到社区。</view>
+      <navigator class="btn-primary empty-btn" url="/pages/diy/diy">去DIY</navigator>
+    </view>
+
+    <view wx:for="{{caseList}}" wx:key="id" class="case-card" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="case-preview" style="background: linear-gradient(145deg, {{item.previewHex}} 0%, #f8fafc 100%);">
+        <view class="case-preview__badge" wx:if="{{item.openSource}}">开源</view>
+        <view class="case-preview__badge case-preview__badge--lock" wx:else>未开源</view>
+      </view>
+
+      <view class="case-meta">
+        <view class="case-title-row">
+          <text class="case-title">{{item.title}}</text>
+          <text class="case-author">{{item.authorName}}</text>
+        </view>
+        <view class="case-params">
+          <text class="case-param">包型：{{item.bagTypeName}}</text>
+          <text class="case-param">颜色：{{item.colorName}}</text>
+          <text class="case-param">配件：{{item.accessoryCount}} 个</text>
+        </view>
+      </view>
+
+      <view class="case-actions" catchtap="noop">
+        <button
+          class="case-btn {{item.openSource ? 'case-btn--primary' : 'case-btn--muted'}}"
+          data-id="{{item.id}}"
+          bindtap="tapPrimaryAction"
+        >
+          {{item.openSource ? '一键配置' : '申请授权'}}
+        </button>
+        <view class="case-icon" data-id="{{item.id}}" bindtap="toggleLike">
+          <text class="icon-heart {{item.liked ? 'icon-heart--on' : ''}}">♥</text>
+          <text class="icon-count">{{item.likeCount}}</text>
+        </view>
+        <view class="case-icon" data-id="{{item.id}}" bindtap="goDetailComment">
+          <text class="icon-bubble">💬</text>
+          <text class="icon-count">{{item.commentCount}}</text>
+        </view>
+      </view>
+
+      <view class="case-copyright" wx:if="{{!item.openSource}}">
+        用户并未开源，知识产权受到保护
+      </view>
+    </view>
+  </view>
+
+  <!-- 详情页（同页面渲染） -->
+  <view wx:if="{{mode==='detail' && currentCase}}" class="detail">
+    <view class="detail-nav">
+      <view class="detail-back" bindtap="backToList">←</view>
+      <text class="detail-nav__title">创作者社区</text>
+      <view class="detail-nav__ghost"></view>
+    </view>
+
+    <scroll-view class="detail-scroll" scroll-y>
+      <view class="detail-body">
+        <view class="detail-preview" style="background: linear-gradient(145deg, {{currentCase.previewHex}} 0%, #f8fafc 100%);">
+          <text class="detail-preview__title">{{currentCase.title}}</text>
+          <text class="detail-preview__sub">AI生成的可视化预览（后续可接入3D建模）</text>
+        </view>
+
+        <view class="detail-card">
+          <view class="detail-title-row">
+            <text class="detail-title">{{currentCase.title}}</text>
+            <text class="detail-author">{{currentCase.authorName}}</text>
+          </view>
+          <view class="detail-kv">
+            <view class="detail-kv__row">
+              <text class="detail-kv__k">包型</text>
+              <text class="detail-kv__v">{{currentCase.bagTypeName}}</text>
+            </view>
+            <view class="detail-kv__row">
+              <text class="detail-kv__k">颜色</text>
+              <text class="detail-kv__v">{{currentCase.colorName}}</text>
+            </view>
+            <view class="detail-kv__row">
+              <text class="detail-kv__k">配件</text>
+              <text class="detail-kv__v">{{currentCase.accessoryNames}}</text>
+            </view>
+          </view>
+
+          <view class="detail-protect" wx:if="{{!currentCase.openSource}}">
+            用户并未开源，知识产权受到保护
+          </view>
+        </view>
+
+        <view class="detail-card">
+          <view class="title small">评论区</view>
+          <view wx:if="{{!commentList.length}}" class="sub-title">还没有评论，来抢沙发吧。</view>
+
+          <view wx:for="{{commentList}}" wx:key="id" class="comment-item">
+            <view class="comment-head">
+              <text class="comment-user">{{item.userName}}</text>
+              <text class="comment-time">{{item.createdAt}}</text>
+            </view>
+            <view class="comment-body">{{item.content}}</view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="detail-footer" catchtouchmove="noop">
+      <button
+        class="detail-btn {{currentCase.openSource ? 'detail-btn--primary' : 'detail-btn--muted'}}"
+        bindtap="tapDetailPrimary"
+      >
+        {{currentCase.openSource ? '一键配置' : '申请授权'}}
+      </button>
+      <view class="detail-like" bindtap="toggleLikeCurrent">
+        <text class="icon-heart {{currentCase.liked ? 'icon-heart--on' : ''}}">♥</text>
+        <text class="icon-count">{{currentCase.likeCount}}</text>
+      </view>
+      <view class="detail-input">
+        <input
+          class="detail-input__i"
+          placeholder="说点什么…"
+          value="{{commentDraft}}"
+          bindinput="onCommentInput"
+          confirm-type="send"
+          bindconfirm="submitComment"
+        />
+        <button class="detail-send" bindtap="submitComment">发送</button>
+      </view>
+    </view>
+  </view>
+</view>

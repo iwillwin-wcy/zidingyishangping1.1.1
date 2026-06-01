@@ -1,0 +1,93 @@
+.orders-page {
+  min-height: 100vh;
+}
+
+.tabs {
+  display: flex;
+  padding: 16rpx 20rpx 0;
+  gap: 12rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 999rpx;
+  background: #eef2f7;
+  color: #6b7280;
+  font-size: 26rpx;
+}
+
+.tab--on {
+  background: #111827;
+  color: #fff;
+  font-weight: 700;
+}
+
+.empty {
+  text-align: center;
+}
+
+.order-card {
+  padding: 22rpx;
+}
+
+.order-top,
+.order-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.order-id,
+.order-time {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.order-status,
+.order-pay {
+  font-size: 24rpx;
+  color: #111827;
+  font-weight: 700;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 18rpx 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.order-thumb {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+}
+
+.order-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-name {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.order-desc {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.order-price {
+  font-size: 26rpx;
+  color: #111827;
+  font-weight: 700;
+}
+

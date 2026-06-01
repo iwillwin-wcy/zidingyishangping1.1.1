@@ -1,0 +1,184 @@
+<!-- DIY核心页面：完整定制流程 -->
+<view class="container">
+  <view class="card">
+    <view class="title small">实时预览</view>
+    <view class="preview-box">
+      <view class="bag-shell" style="background: {{previewColorHex}};">
+        <view class="bag-text">{{selectedBagTypeName}}</view>
+        <image wx:if="{{aiPattern}}" class="pattern" src="{{aiPattern.imageUrl}}" mode="aspectFill"></image>
+      </view>
+    </view>
+    <view class="sub-title">已选配件：{{selectedAccessoryIds.length}} 个</view>
+    <view class="price">总价：¥{{totalPrice}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title small">1. 选择包型</view>
+    <view class="option-row">
+      <view
+        wx:for="{{config.baseBags}}"
+        wx:key="id"
+        class="option-item {{selectedBagTypeId===item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="selectBagType"
+      >
+        <view>{{item.name}}</view>
+        <view class="tiny">¥{{item.basePrice}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title small">2. 选择颜色</view>
+    <view class="option-row wrap">
+      <view
+        wx:for="{{config.colors}}"
+        wx:key="id"
+        class="color-item {{selectedColorId===item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="selectColor"
+      >
+        <view class="dot" style="background: {{item.hex}};"></view>
+        <view class="tiny">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title small">3. 选择功能性配件</view>
+    <view class="option-row wrap">
+      <view
+        wx:for="{{config.accessories.functional}}"
+        wx:key="id"
+        class="chip {{selectedAccessoryMap[item.id] ? 'chip-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="toggleAccessory"
+      >
+        {{item.name}} +¥{{item.price}}
+      </view>
+    </view>
+
+    <view class="title small mt-16">4. 选择装饰性配件</view>
+    <view class="option-row wrap">
+      <view
+        wx:for="{{config.accessories.decorative}}"
+        wx:key="id"
+        class="chip {{selectedAccessoryMap[item.id] ? 'chip-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="toggleAccessory"
+      >
+        {{item.name}} +¥{{item.price}}
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title small">AI智能体入口</view>
+    <view class="sub-title ai-agent-hint mb-16">输入一句话，让AI帮你快速完成定制。</view>
+    <button class="btn-ghost ai-action-btn mb-12" bindtap="handleAIConfig">
+      AI一键生成配置
+    </button>
+    <button class="btn-ghost ai-action-btn" bindtap="handleAIPattern">
+      AI图案生成并应用
+    </button>
+  </view>
+
+  <view class="card">
+    <view class="title small">发布到创作者社区</view>
+    <view class="sub-title mb-16">创作者完成DIY后可选择发布；发布可选开源/不开源。</view>
+    <view class="publish-row">
+      <text class="publish-label">发布</text>
+      <switch checked="{{publishToCommunity}}" bindchange="onPublishToggle" color="#111827"></switch>
+    </view>
+
+    <view wx:if="{{publishToCommunity}}">
+      <view class="field">
+        <text class="field__label">作品标题</text>
+        <input class="field__input" placeholder="例如：雾岸随心" value="{{publishTitle}}" bindinput="onTitleInput" />
+      </view>
+
+      <view class="field mt-16">
+        <text class="field__label">开源权限</text>
+        <radio-group class="radio-row" bindchange="onOpenSourceChange">
+          <label class="radio-item">
+            <radio value="1" checked="{{publishOpenSource}}"></radio>
+            <text>开源（允许一键配置）</text>
+          </label>
+          <label class="radio-item">
+            <radio value="0" checked="{{!publishOpenSource}}"></radio>
+            <text>不开源（需申请授权）</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <button class="btn-primary mt-16" bindtap="publishCase">发布作品</button>
+    </view>
+  </view>
+
+  <button class="btn-primary" bindtap="addToCart">加入购物车</button>
+
+  <!-- AI配置弹窗 -->
+  <view wx:if="{{showAIConfigModal}}" class="ai-mask" bindtap="closeAIConfigModal">
+    <view class="ai-modal" catchtap="noop">
+      <view class="ai-modal__head">
+        <text class="ai-modal__title">AI一键生成配置</text>
+        <text class="ai-modal__close" bindtap="closeAIConfigModal">×</text>
+      </view>
+      <view class="ai-modal__desc">输入一句话，AI帮你生成专属背包DIY配置</view>
+      <textarea
+        class="ai-modal__textarea"
+        maxlength="200"
+        placeholder="例如：城市通勤男款，黑灰配色，带电脑隔层、防盗袋和反光条，极简科技感"
+        value="{{aiConfigDraftPrompt}}"
+        bindinput="onAIConfigDraftInput"
+      />
+      <button class="btn-primary ai-modal__gen" loading="{{aiConfigLoading}}" bindtap="startGenerateAIConfig">
+        开始生成
+      </button>
+
+      <view wx:if="{{aiConfigDraftResult}}" class="ai-result">
+        <view class="ai-result__title">AI辅助生成方案</view>
+        <view class="ai-result__row">
+          <text class="ai-result__k">包型</text>
+          <text class="ai-result__v">{{aiConfigDraftView.bagTypeName}}</text>
+        </view>
+        <view class="ai-result__row">
+          <text class="ai-result__k">颜色</text>
+          <text class="ai-result__v">{{aiConfigDraftView.colorName}}</text>
+        </view>
+        <view class="ai-result__row">
+          <text class="ai-result__k">配件</text>
+          <text class="ai-result__v">{{aiConfigDraftView.accessoryNames}}</text>
+        </view>
+        <button class="btn-primary ai-modal__apply" bindtap="applyAIConfigDraft">确定应用</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI图案弹窗 -->
+  <view wx:if="{{showAIPatternModal}}" class="ai-mask" bindtap="closeAIPatternModal">
+    <view class="ai-modal" catchtap="noop">
+      <view class="ai-modal__head">
+        <text class="ai-modal__title">AI图案生成并应用</text>
+        <text class="ai-modal__close" bindtap="closeAIPatternModal">×</text>
+      </view>
+      <view class="ai-modal__desc">输入描述，AI生成专属背包图案</view>
+      <textarea
+        class="ai-modal__textarea"
+        maxlength="200"
+        placeholder="例如：黑白几何线条，具有未来感和速度感，中心对称构图"
+        value="{{aiPatternDraftPrompt}}"
+        bindinput="onAIPatternDraftInput"
+      />
+      <button class="btn-primary ai-modal__gen" loading="{{aiPatternLoading}}" bindtap="startGenerateAIPattern">
+        开始生成
+      </button>
+
+      <view wx:if="{{aiPatternDraftResult}}" class="ai-result">
+        <view class="ai-result__title">AI生成图案预览</view>
+        <image class="ai-result__image" src="{{aiPatternDraftResult.imageUrl}}" mode="aspectFill"></image>
+        <button class="btn-primary ai-modal__apply" bindtap="applyAIPatternDraft">确定应用</button>
+      </view>
+    </view>
+  </view>
+</view>
